@@ -9,5 +9,6 @@
   "android": {
     "allowMixedContent": false,
     "backgroundColor": "#ffffff"
-  }
+  },
+  "appendUserAgent": "Meme3DApp/2"
 }

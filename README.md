@@ -11,6 +11,11 @@ Repo này chỉ chứa phần vỏ app: không có code Portal, không có khoá
 - Chụp ảnh / quay video nhận máy, chọn tệp, micro cho cuộc gọi Zalo (hỏi quyền khi cần).
 - Tải file (Excel, tệp đính kèm) vào thư mục Download, giữ phiên đăng nhập.
 - Link `https://portal.meme3d.com/…` (Zalo, email…) mở thẳng trong app.
+- **Thông báo đẩy** (Firebase, dự án `meme3d-warranty`): mọi mục mới trong chuông thông báo của Portal hiện lên
+  điện thoại kể cả khi app đã tắt; bấm vào là mở đúng phiếu. App xin quyền thông báo lúc mở lần đầu (Android 13+),
+  lấy mã máy rồi đưa vào trang, Portal tự lưu theo tài khoản đang đăng nhập (đăng xuất thì gỡ).
+  Máy chủ cần khoá Firebase: Portal › Thiết lập quy trình › Thông báo trên app Android.
+  `android/app/google-services.json` chỉ là cấu hình nhận dạng app (không phải khoá bí mật), được để trong repo.
 - **Tự báo cập nhật**: mỗi lần mở app (tối đa 30 phút / lần) app đọc
   `releases/latest/download/android.json`, có bản mới thì hiện hộp **Cập nhật / Để sau / Bỏ qua bản này**.
 
@@ -66,5 +71,6 @@ cd android
 - `android/app/src/main/java/com/meme3d/warranty/MainActivity.java` – thanh trạng thái, Back, tải file.
 - `android/app/src/main/java/com/meme3d/warranty/Updater.java` – tự kiểm tra và cài bản mới.
 - `android/app/src/main/AndroidManifest.xml` – quyền (camera, micro, cài cập nhật), mở link Portal trong app.
+- `android/app/google-services.json` – cấu hình Firebase của app (dự án meme3d-warranty).
 - `www/index.html` – trang báo khi không kết nối được Portal.
 - `.github/workflows/android.yml` – tự build + phát hành.
