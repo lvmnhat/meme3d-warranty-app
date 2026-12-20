@@ -1,0 +1,7 @@
+node_modules/
+# Khoá ký app – KHÔNG BAO GIỜ đưa lên Git
+*.keystore
+*.jks
+keystore.properties
+*.apk
+local.properties

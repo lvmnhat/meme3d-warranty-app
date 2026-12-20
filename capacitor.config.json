@@ -1,0 +1,13 @@
+{
+  "appId": "com.meme3d.warranty",
+  "appName": "Meme3D Warranty",
+  "webDir": "www",
+  "server": {
+    "url": "https://portal.meme3d.com/",
+    "errorPath": "index.html"
+  },
+  "android": {
+    "allowMixedContent": false,
+    "backgroundColor": "#ffffff"
+  }
+}
