@@ -92,6 +92,8 @@ public class MainActivity extends BridgeActivity {
     }
 
     // ---- Thanh trạng thái + bàn phím ----
+    // CHỈ chỗ này chừa chỗ cho bàn phím. Plugin SystemBars có sẵn trong Capacitor cũng làm việc đó, để cả hai thì bị
+    // trừ 2 lần → khoảng trắng trên bàn phím. Vì vậy capacitor.config.json đặt SystemBars.insetsHandling = "disable".
     private void setupInsets() {
         FrameLayout content = findViewById(android.R.id.content);
         content.setBackgroundColor(Color.WHITE);

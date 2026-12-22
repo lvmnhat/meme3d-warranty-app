@@ -10,5 +10,10 @@
     "allowMixedContent": false,
     "backgroundColor": "#ffffff"
   },
+  "plugins": {
+    "SystemBars": {
+      "insetsHandling": "disable"
+    }
+  },
   "appendUserAgent": "Meme3DApp/2"
 }

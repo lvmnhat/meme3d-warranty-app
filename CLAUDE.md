@@ -23,5 +23,6 @@ Node 24+, JDK 21, Android SDK API 37: `npm ci && npx cap sync android && cd andr
 
 ## Lịch sử
 - 20/12/2026 (phiên Claude trên cloud): 2.0.0 (build tay để thử), 2.0.1 (bản đầu từ GitHub), 2.0.2 (đổi công cụ build), 2.0.3 (thông báo đẩy Firebase). Trước đó là bản TWA 1.0.0 (Chrome) cùng mã gói + khoá – đã thay bằng Capacitor.
+- 22/12/2026: bấm ô nhập hiện khoảng trắng cao bằng bàn phím – SystemBars (có sẵn trong Capacitor 9) và setupInsets() cùng chừa chỗ bàn phím. Sửa: SystemBars.insetsHandling = "disable" (KHÔNG bật lại), thêm windowSoftInputMode adjustResize.
 - CHƯA thử trên điện thoại thật / LDPlayer (môi trường cloud không có máy giả lập). Cần người dùng thử: hộp cập nhật 2.0.0 → 2.0.3, đăng nhập, Back, chụp ảnh, tải file, màu thanh trạng thái, thông báo (sau khi Portal 3.202.0 lên máy chủ + nạp khoá Firebase).
 - Có thể làm sau: màn hình cuộc gọi Zalo đến kiểu app gọi điện (đổ chuông khi khoá máy, loa trong, tắt màn hình khi áp tai).
