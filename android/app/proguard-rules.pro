@@ -19,3 +19,8 @@
 # If you keep the line number information, uncomment this to
 # hide the original source file name.
 #-renamesourcefileattribute SourceFile
+
+# window.M3App (MainActivity.JsApi) – trang Portal gọi bằng tên hàm
+-keepclassmembers class * {
+    @android.webkit.JavascriptInterface <methods>;
+}

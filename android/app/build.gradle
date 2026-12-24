@@ -24,13 +24,15 @@ def ksPass = System.getenv("KEYSTORE_PASSWORD") ?: ksProps.getProperty("keystore
 android {
     namespace = "com.meme3d.warranty"
     compileSdk = rootProject.ext.compileSdkVersion
-    buildFeatures { resValues = true }
+    buildFeatures { resValues = true; buildConfig = true }
     defaultConfig {
         applicationId "com.meme3d.warranty"
         minSdkVersion rootProject.ext.minSdkVersion
         versionCode verCode
         versionName verName
         resValue "string", "update_url", updateUrl
+        // PORTAL_URL: chỉ để thử với trang giả trên máy tính (http://localhost:… qua adb reverse)
+        buildConfigField "String", "PORTAL", '"' + (System.getenv("PORTAL_URL") ?: "https://portal.meme3d.com") + '"'
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
              // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.
@@ -53,6 +55,17 @@ android {
             if (ksPath && ksPass) signingConfig signingConfigs.release
             minifyEnabled true
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+        // Bản THỬ (gradlew assembleThu): mã gói riêng nên cài song song với app nhân viên đang dùng, ký bằng khoá debug,
+        // không tự hỏi cập nhật. Cấu hình Firebase riêng ở src/thu/google-services.json.
+        thu {
+            initWith release
+            applicationIdSuffix ".thu"
+            versionNameSuffix "-thu"
+            signingConfig signingConfigs.debug
+            debuggable System.getenv("APP_DEBUG") == "1"
+            matchingFallbacks = ["release"]
+            resValue "string", "update_url", ""
         }
     }
 }
